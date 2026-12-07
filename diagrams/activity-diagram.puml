@@ -1,5 +1,6 @@
 @startuml
 !include _style.iuml
+skinparam defaultFontSize 12
 title Library Management System: Borrow and Return Activity Diagram
 
 |Member|
@@ -81,10 +82,13 @@ endif
 stop
 
 note right
-  Fine payment is a separate step (not part of the return):
-  the librarian records the payment when the member pays
-  at the desk. The unpaid-fine block is lifted then.
-  FR-16 overdue loans are also listed in the overdue report
-  by the system; fines are created at return.
+  Fine payment is a separate step
+  (not part of the return): the
+  librarian records the payment when
+  the member pays at the desk. The
+  unpaid-fine block is lifted then.
+  FR-16 overdue loans are also listed
+  in the overdue report by the system;
+  fines are created at return.
 end note
 @enduml
