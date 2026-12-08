@@ -16,10 +16,10 @@ The system helps librarians organize books, manage members, and track borrowing 
 | --- | --- |
 | Functional requirements (19) | [requirements/functional-requirements.md](requirements/functional-requirements.md) |
 | Data Flow Diagram, Level 0 and Level 1 | [diagrams/dfd0.png](diagrams/dfd0.png), [diagrams/dfd1.png](diagrams/dfd1.png) |
-| Class Diagram | [diagrams/class-diagram.png](diagrams/class-diagram.png) ([source](diagrams/class-diagram.puml)) |
-| Activity Diagram | [diagrams/activity-diagram.png](diagrams/activity-diagram.png) ([source](diagrams/activity-diagram.puml)) |
-| Sequence Diagram | [diagrams/sequence-diagram.png](diagrams/sequence-diagram.png) ([source](diagrams/sequence-diagram.puml)) |
-| Use Case Diagram | [diagrams/use-case-diagram.png](diagrams/use-case-diagram.png) ([source](diagrams/use-case-diagram.puml)) |
+| Class Diagram | [diagrams/class-diagram.png](diagrams/class-diagram.png) ([source](diagrams/src/class-diagram.puml)) |
+| Activity Diagram | [diagrams/activity-diagram.png](diagrams/activity-diagram.png) ([source](diagrams/src/activity-diagram.puml)) |
+| Sequence Diagram | [diagrams/sequence-diagram.png](diagrams/sequence-diagram.png) ([source](diagrams/src/sequence-diagram.puml)) |
+| Use Case Diagram | [diagrams/use-case-diagram.png](diagrams/use-case-diagram.png) ([source](diagrams/src/use-case-diagram.puml)) |
 | Front end (7 pages) | [docs/](docs/) |
 
 The diagrams, the 19 functional requirements and the front end were cross-checked against each other. Known differences are listed in [diagrams/README.md](diagrams/README.md#implementation-notes) and [requirements/functional-requirements.md](requirements/functional-requirements.md#known-limits).
@@ -68,7 +68,7 @@ cd docs && python3 -m http.server 8000
 
 ## Diagram sources
 
-Diagrams are written as code: [PlantUML](https://plantuml.com/) (`diagrams/*.puml`) for UML diagrams and [Graphviz](https://graphviz.org/) (`diagrams/*.dot`) for the data flow diagrams, rendered to PNG for the report.
+Diagrams are written as code: [PlantUML](https://plantuml.com/) (`diagrams/src/*.puml`) for UML diagrams and [Graphviz](https://graphviz.org/) (`diagrams/src/*.dot`) for the data flow diagrams, rendered to PNG for the report.
 
 ## License
 
