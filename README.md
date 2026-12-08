@@ -15,7 +15,7 @@ The system helps librarians organize books, manage members, and track borrowing 
 | Deliverable | Location |
 | --- | --- |
 | Functional requirements (19) | [requirements/functional-requirements.md](requirements/functional-requirements.md) |
-| Data Flow Diagram, Level 0 and Level 1 | [diagrams/dfd0.png](diagrams/dfd0.png), [diagrams/dfd1.png](diagrams/dfd1.png) (8 processes, 7 data stores, 47 flows, A3 landscape), plus the [flow list and data dictionary](docs/dfd1-flow-list-and-data-dictionary.pdf) |
+| Data Flow Diagram, Level 0 and Level 1 | [diagrams/dfd0.png](diagrams/dfd0.png), [diagrams/dfd1.png](diagrams/dfd1.png) (8 processes, 6 data stores, 47 flows, A3 landscape), plus the [flow list and data dictionary](docs/dfd1-flow-list-and-data-dictionary.pdf) |
 | Class Diagram | [diagrams/class-diagram.png](diagrams/class-diagram.png) ([source](diagrams/src/class-diagram.puml)) |
 | Activity Diagram | [diagrams/activity-diagram.png](diagrams/activity-diagram.png) ([source](diagrams/src/activity-diagram.puml)) |
 | Sequence Diagram | [diagrams/sequence-diagram.png](diagrams/sequence-diagram.png) ([source](diagrams/src/sequence-diagram.puml)) |

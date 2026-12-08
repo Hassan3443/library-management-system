@@ -53,28 +53,27 @@ store("D2", 193.0, Y+51, 34.0, 11.0, "D2", "Book Copies")
 # ---------- BAND 2 -----------------------------------------------------------
 Y = B2["y"]
 STRIP["M2"] = (ML, Y+1.6, MR, Y+10.6);  STRIP["L2"] = (ML, Y+85.4, MR, Y+95.0)
-proc("3.0", 14.0, Y+34, 36.0, "3.0", ["Process Borrow", "Requests"])
-proc("4.0", 112.0, Y+34, 36.0, "4.0", ["Process Returns"])
-proc("5.0", 210.0, Y+34, 36.0, "5.0", ["Manage", "Reservations"])
-proc("6.0", 308.0, Y+34, 36.0, "6.0", ["Track Overdue", "and Fines"])
+proc("3.0", 14.0, Y+34, 36.0, "3.0", ["Issue Loans"])
+proc("4.0", 112.0, Y+34, 36.0, "4.0", ["Record Returns"])
+proc("5.0", 210.0, Y+34, 36.0, "5.0", ["Reserve Books"])
+proc("6.0", 308.0, Y+34, 36.0, "6.0", ["Assess Overdue", "Fines"])
 store("D2a",  68.0, Y+37, 26.0, 11.0, "D2", "Book Copies")
 store("D4a",  68.0, Y+53, 26.0, 11.0, "D4", "Loans")
-store("D6",  160.0, Y+37, 26.0, 11.0, "D6", "Reservations")
-store("D2b", 160.0, Y+53, 26.0, 11.0, "D2", "Book Copies")
-store("D7",  266.0, Y+37, 26.0, 11.0, "D7", "Notifications")
+store("D6",  153.0, Y+37, 26.0, 11.0, "D6", "Reservations")
+store("D2b", 153.0, Y+53, 26.0, 11.0, "D2", "Book Copies")
 store("D4b", 266.0, Y+53, 26.0, 11.0, "D4", "Loans")
 store("D5",  372.0, Y+37, 26.0, 11.0, "D5", "Fines")
-store("D3a", 362.0, Y+53, 26.0, 11.0, "D3", "Users")
+store("D3a", 362.0, Y+53, 32.0, 11.0, "D3", "User Accounts")
 
 # ---------- BAND 3 -----------------------------------------------------------
 Y = B3["y"]
 STRIP["M3"] = (ML, Y+1.6, MR, Y+10.6);  STRIP["L3"] = (ML, Y+76.4, MR, Y+86.0)
-proc("7.0", 14.0, Y+32, 36.0, "7.0", ["Register and", "Authenticate"])
+proc("7.0", 14.0, Y+32, 36.0, "7.0", ["Authenticate", "Users"])
 proc("8.0", 352.0, Y+32, 36.0, "8.0", ["Maintain Member", "Accounts"])
-store("D3b", 193.0, Y+43, 34.0, 11.0, "D3", "Users")
+store("D3b", 190.0, Y+43, 34.0, 11.0, "D3", "User Accounts")
 
 REPEATED = {"D1":False, "D2":True, "D2a":True, "D2b":True, "D3a":True, "D3b":True,
-            "D4a":True, "D4b":True, "D5":False, "D6":False, "D7":False}
+            "D4a":True, "D4b":True, "D5":False, "D6":False}
 
 # ---------------------------------------------------------------------------
 FLOWS = []
@@ -102,41 +101,41 @@ flow("F04","Copy status","D2","1.0",[sx("D2","l",y+51),(50.0,y+51)],"store")
 flow("F05","Catalogue change set","L","2.0",[(362.0,lt),(362.0,y+55)],"ent","L1")
 flow("F06","Catalogue change outcome","2.0","L",[(382.0,y+55),(382.0,lt)],"ent","L1")
 flow("F07","Book record","2.0","D1",[(352.0,y+37),sx("D1","r",y+37)],"store")
-flow("F08","Copy record","2.0","D2",[(352.0,y+51),sx("D2","r",y+51)],"store")
+flow("F08","New copy","2.0","D2",[(352.0,y+51),sx("D2","r",y+51)],"store")
 
 # ---------- BAND 2 flows -----------------------------------------------------
 y = B2["y"]; mb = STRIP["M2"][3]; lt = STRIP["L2"][1]
 flow("F09","Borrow request","M","3.0",[(20.0,mb),(20.0,y+34)],"ent","M2")
 flow("F10","Request status","3.0","M",[(44.0,y+34),(44.0,mb)],"ent","M2")
-flow("F11","Copy status","D2a","3.0",[sx("D2a","l",y+37),(50.0,y+37)],"store")
-flow("F12","Loan record","3.0","D4a",[(50.0,y+53),sx("D4a","l",y+53)],"store")
+flow("F49","Copy status update","3.0","D2a",[(50.0,y+33),sx("D2a","l",y+33)],"store")
+flow("F11","Copy status","D2a","3.0",[sx("D2a","l",y+39),(50.0,y+39)],"store")
+flow("F12","New loan","3.0","D4a",[(50.0,y+53),sx("D4a","l",y+53)],"store")
 flow("F13","Pending borrow request","3.0","L",[(42.0,y+57),(42.0,lt)],"ent","L2")
 flow("F14","Borrow decision","L","3.0",[(20.0,lt),(20.0,y+57)],"ent","L2")
-flow("F15","Approved borrow request","3.0","4.0",
-     [(48.0,y+57),(48.0,y+70),(114.0,y+70),(114.0,y+57)],"ip")
 flow("F16","Return notice","M","4.0",[(120.0,mb),(120.0,y+34)],"ent","M2")
-flow("F17","Loan history","4.0","M",[(144.0,y+34),(144.0,mb)],"ent","M2")
-flow("F18","Return confirmation","L","4.0",[(132.0,lt),(132.0,y+57)],"ent","L2")
-flow("F19","Loan record","4.0","D4a",[(112.0,y+53),sx("D4a","r",y+53)],"store")
-flow("F20","Copy record","4.0","D2a",[(112.0,y+37),sx("D2a","r",y+37)],"store")
-flow("F21","Returned copy","4.0","5.0",
-     [(148.0,y+57),(148.0,y+70),(214.0,y+70),(214.0,y+57)],"ip")
-flow("F22","Reservation instruction","M","5.0",[(216.0,mb),(216.0,y+34)],"ent","M2")
-flow("F23","Reservation notice","5.0","M",[(240.0,y+34),(240.0,mb)],"ent","M2")
+flow("F17","Return receipt","4.0","M",[(144.0,y+34),(144.0,mb)],"ent","M2")
+flow("F18","Return confirmation","L","4.0",[(124.0,lt),(124.0,y+57)],"ent","L2")
+flow("F19","Returned loan","4.0","D4a",[(112.0,y+53),sx("D4a","r",y+53)],"store")
+flow("F20","Returned copy record","4.0","D2a",[(112.0,y+37),sx("D2a","r",y+37)],"store")
+flow("F48","Open loan","D4a","4.0",[(84.0,y+58.5),(84.0,y+70),(118.0,y+70),(118.0,y+57)],"ip")
+flow("F21","Returned copy notification","4.0","5.0",
+     [(148.0,y+57),(148.0,y+80),(214.0,y+80),(214.0,y+57)],"ip")
+flow("F26","Availability notice","5.0","M",[(212.0,y+34),(212.0,mb)],"ent","M2")
+flow("F22","Reservation request","M","5.0",[(232.0,mb),(232.0,y+34)],"ent","M2")
+flow("F23","Reservation notice","5.0","M",[(244.0,y+34),(244.0,mb)],"ent","M2")
 flow("F24","Queue entry","5.0","D6",[(210.0,y+35),sx("D6","r",y+35)],"store")
-flow("F25","Waiting queue","D6","5.0",[sx("D6","r",y+41),(210.0,y+41)],"store")
+flow("F25","Reservation queue","D6","5.0",[sx("D6","r",y+41),(210.0,y+41)],"store")
 flow("F47","Copy hold","5.0","D2b",[(210.0,y+53),sx("D2b","r",y+53)],"store")
-flow("F26","Availability notice","5.0","D7",[(246.0,y+37),sx("D7","l",y+37)],"store")
 flow("F27","Reservation queue request","L","5.0",[(222.0,lt),(222.0,y+57)],"ent","L2")
 flow("F28","Reservation queue","5.0","L",[(240.0,y+57),(240.0,lt)],"ent","L2")
-flow("F29","Loan record","D4b","6.0",[sx("D4b","r",y+53),(308.0,y+53)],"store")
-flow("F30","Fine ledger entry","6.0","D5",[(344.0,y+35),sx("D5","l",y+35)],"store")
-flow("F31","Fine ledger entry","D5","6.0",[sx("D5","l",y+41),(344.0,y+41)],"store")
-flow("F32","Due notice","6.0","D7",[(308.0,y+37),sx("D7","r",y+37)],"store")
-flow("F33","Loan and fine statement","6.0","M",[(320.0,y+34),(320.0,mb)],"ent","M2")
+flow("F29","Overdue loans","D4b","6.0",[sx("D4b","r",y+53),(308.0,y+53)],"store")
+flow("F30","Fine record","6.0","D5",[(344.0,y+35),sx("D5","l",y+35)],"store")
+flow("F31","Unpaid fines","D5","6.0",[sx("D5","l",y+41),(344.0,y+41)],"store")
+flow("F32","Overdue notice","6.0","M",[(332.0,y+34),(332.0,mb)],"ent","M2")
+flow("F33","Overdue and fine statement","6.0","M",[(320.0,y+34),(320.0,mb)],"ent","M2")
 flow("F34","Overdue report","6.0","L",[(316.0,y+57),(316.0,lt)],"ent","L2")
 flow("F35","Fine payment","L","6.0",[(340.0,lt),(340.0,y+57)],"ent","L2")
-flow("F36","Member contact details","D3a","6.0",[sx("D3a","l",y+53),(344.0,y+53)],"store")
+flow("F36","User contact details","D3a","6.0",[sx("D3a","l",y+53),(344.0,y+53)],"store")
 
 # ---------- BAND 3 flows -----------------------------------------------------
 y = B3["y"]; mb = STRIP["M3"][3]; lt = STRIP["L3"][1]
@@ -144,11 +143,10 @@ flow("F37","Access credentials","M","7.0",[(20.0,mb),(20.0,y+32)],"ent","M3")
 flow("F38","Login result","7.0","M",[(44.0,y+32),(44.0,mb)],"ent","M3")
 flow("F39","Access credentials","L","7.0",[(20.0,lt),(20.0,y+55)],"ent","L3")
 flow("F40","Login result","7.0","L",[(44.0,y+55),(44.0,lt)],"ent","L3")
-flow("F41","Member account record","7.0","D3b",[(50.0,y+40),sx("D3b","l",y+40)],"store")
 flow("F42","Stored credentials","D3b","7.0",[sx("D3b","l",y+46),(50.0,y+46)],"store")
-flow("F43","Member account update","8.0","D3b",[(352.0,y+40),sx("D3b","r",y+40)],"store")
-flow("F44","Member account record","D3b","8.0",[sx("D3b","r",y+46),(352.0,y+46)],"store")
-flow("F45","Member account command","L","8.0",[(362.0,lt),(362.0,y+55)],"ent","L3")
+flow("F43","User account update","8.0","D3b",[(352.0,y+40),sx("D3b","r",y+40)],"store")
+flow("F44","User account record","D3b","8.0",[sx("D3b","r",y+46),(352.0,y+46)],"store")
+flow("F45","Member account change","L","8.0",[(362.0,lt),(362.0,y+55)],"ent","L3")
 flow("F46","Member list","8.0","L",[(382.0,y+55),(382.0,lt)],"ent","L3")
 
 # ---------------------------------------------------------------------------
@@ -158,8 +156,8 @@ ENT_SIDE = {  # flow id -> ("L"/"R", max width)
  "F01":("R",18),"F02":("R",20),"F05":("L",20),"F06":("R",20),
  "F09":("R",18),"F10":("R",20),"F13":("R",20),"F14":("R",18),
  "F16":("R",20),"F17":("R",20),"F18":("R",20),
- "F22":("R",20),"F23":("R",20),"F27":("R",14),"F28":("R",20),
- "F33":("R",20),"F34":("R",18),"F35":("R",18),
+ "F26":("L",18),"F22":("L",18),"F23":("R",18),"F27":("R",14),"F28":("R",20),
+ "F32":("R",18),"F33":("L",18),"F34":("R",18),"F35":("R",18),
  "F37":("R",20),"F38":("R",20),"F39":("R",20),"F40":("R",20),
  "F45":("L",20),"F46":("R",20)}
 
@@ -351,7 +349,7 @@ add("".join(g))
 
 # ---- title ---------------------------------------------------------------
 text(14.0, 10.6, "Library Management System", 5.6, "start", True, "#111827")
-text(14.0, 15.4, "Level 1 data flow diagram  \u00b7  Gane & Sarson notation  \u00b7  8 processes, 7 data stores, 47 flows, no line crossings",
+text(14.0, 15.4, "Level 1 data flow diagram  \u00b7  Gane & Sarson notation  \u00b7  8 processes, 6 data stores, 47 flows, no line crossings",
      2.65, "start", False, GREY)
 
 # ---- legend --------------------------------------------------------------
@@ -412,8 +410,7 @@ for (band, pid), xs in groups.items():
 seen = set()
 for e in ENTD:
     x0, y0, x1, y1 = e["x0"], e["y0"], e["x1"], e["y1"]
-    rep = e["nm"] in seen
-    seen.add(e["nm"])
+    rep = True
     add('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="%s" stroke="%s" stroke-width="0.45"/>' % (
         x0, y0, x1-x0, y1-y0, ENT_F, ENT_S))
     text((x0+x1)/2.0, (y0+y1)/2.0 + 1.1, e["nm"], 3.05, "middle", True, "#4a3a3a")
